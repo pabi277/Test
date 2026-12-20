@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Motion Lab — Animation Showcase</title>
+  <meta name="description" content="A phone-first single-page showcase of 18 transform-and-opacity animation patterns. Zero dependencies, zero build step.">
+  <!-- Flag: entrance states are only hidden when JS is present to reveal them later. -->
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/main.css">
+  <!-- JS-disabled fallback: never leave content hidden. -->
+  <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+
+  <!-- ═══════════ SECTION A · PATTERN 01 — PRELOADER ═══════════
+       Full-screen overlay, brand mark, fake 1.2s progress line,
+       then fades + translates up and removes itself (js/main.js). -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__mark">✦</span>
+      <span class="preloader__label">Motion Lab</span>
+      <div class="preloader__track"><span class="preloader__fill"></span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SECTION B · PATTERN 02 — SCROLL PROGRESS BAR ═══════════ -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ═══════════ SECTION K · PATTERN 18 — CURSOR GLOW (desktop only) ═══════════ -->
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <main>
+
+    <!-- ═══════════ SECTION C — HERO ═══════════ -->
+    <section class="hero" id="home" aria-label="Introduction">
+
+      <!-- PATTERN 03 — gradient orbs, parallax per data-depth (translate only) -->
+      <div class="hero__orbs" aria-hidden="true">
+        <span class="orb orb--a" data-depth="0.05"></span>
+        <span class="orb orb--b" data-depth="0.12"></span>
+        <span class="orb orb--c" data-depth="0.20"></span>
+      </div>
+
+      <div class="hero__inner">
+        <p class="hero__eyebrow hero-anim">✦ 18 patterns · 0 dependencies</p>
+
+        <!-- PATTERN 04 — line-mask title: each line slides up inside overflow:hidden -->
+        <h1 class="hero__title">
+          <span class="line"><span class="line__inner">Motion Lab</span></span>
+          <span class="line"><span class="line__inner">built to move</span></span>
+        </h1>
+
+        <!-- PATTERN 05 — typewriter cycling 3 phrases + blinking caret.
+             First phrase lives in the HTML so no-JS users still see text. -->
+        <p class="hero__sub hero-anim" style="--d:140ms">
+          <span class="typewriter" id="typewriter" data-phrases="Transform &amp; opacity only.|Staggered reveals, capped at 360ms.|Reduced motion, respected.">Transform &amp; opacity only.</span><span class="caret" aria-hidden="true"></span>
+        </p>
+
+        <div class="hero__actions hero-anim" style="--d:220ms">
+          <!-- PATTERN 06 — shine sweep on the primary button -->
+          <a class="btn btn--primary btn--shine" href="#cards">Browse patterns</a>
+          <!-- PATTERN 07 — click ripple on the ghost button -->
+          <a class="btn btn--ghost" href="#buttons" data-ripple>Try the buttons</a>
+        </div>
+
+        <!-- PATTERN 08 — bouncing scroll hint -->
+        <div class="scroll-hint" aria-hidden="true">
+          <span class="scroll-hint__mouse"><span class="scroll-hint__wheel"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SECTION D — STATS STRIP ═══════════
+         PATTERN 09 (count-up) + PATTERN 10 (staggered reveal). -->
+    <section class="stats" aria-label="Key stats">
+      <div class="container stats__grid">
+        <article class="stat reveal" style="--i:0">
+          <span class="stat__num" data-count="18">18</span>
+          <span class="stat__label">Patterns</span>
+        </article>
+        <article class="stat reveal" style="--i:1">
+          <span class="stat__num" data-count="60">60</span>
+          <span class="stat__label">Frames / second</span>
+        </article>
+        <article class="stat reveal" style="--i:2">
+          <span class="stat__num" data-count="0">0</span>
+          <span class="stat__label">Dependencies</span>
+        </article>
+        <article class="stat reveal" style="--i:3">
+          <span class="stat__num" data-count="100" data-suffix="%">100%</span>
+          <span class="stat__label">Transform-based</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══════════ SECTION E — CARD GRID ═══════════
+         PATTERN 10 (scroll reveal) + PATTERN 11 (hover lift / press scale).
+         The inner wrapper carries the reveal so hover/press transforms on
+         the card itself never fight the entrance transform. -->
+    <section class="patterns" id="cards" aria-label="Pattern cards">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2>Six patterns to steal</h2>
+          <p>Each card is one self-contained effect — copy its CSS block, keep the JS hook, ship it.</p>
+        </header>
+
+        <div class="card-grid">
+          <article class="card" style="--i:0">
+            <div class="card__inner reveal">
+              <span class="card__emoji" aria-hidden="true">🎭</span>
+              <h3 class="card__title">Line mask</h3>
+              <p class="card__desc">Text slides up from an overflow mask with a 90&nbsp;ms stagger.</p>
+            </div>
+          </article>
+          <article class="card" style="--i:1">
+            <div class="card__inner reveal">
+              <span class="card__emoji" aria-hidden="true">✨</span>
+              <h3 class="card__title">Shine sweep</h3>
+              <p class="card__desc">A gradient band crosses the button every ~4.5&nbsp;s.</p>
+            </div>
+          </article>
+          <article class="card" style="--i:2">
+            <div class="card__inner reveal">
+              <span class="card__emoji" aria-hidden="true">🌊</span>
+              <h3 class="card__title">Marquee</h3>
+              <p class="card__desc">A duplicated track loops <code>translateX(0&nbsp;→&nbsp;−50%)</code> forever.</p>
+            </div>
+          </article>
+          <article class="card" style="--i:3">
+            <div class="card__inner reveal">
+              <span class="card__emoji" aria-hidden="true">🧩</span>
+              <h3 class="card__title">Accordion</h3>
+              <p class="card__desc">A grid track grows <code>0fr&nbsp;→&nbsp;1fr</code> with no layout jank.</p>
+            </div>
+          </article>
+          <article class="card" style="--i:4">
+            <div class="card__inner reveal">
+              <span class="card__emoji" aria-hidden="true">💧</span>
+              <h3 class="card__title">Ripple</h3>
+              <p class="card__desc">A scale-and-fade ring blooms from the exact touch point.</p>
+            </div>
+          </article>
+          <article class="card" style="--i:5">
+            <div class="card__inner reveal">
+              <span class="card__emoji" aria-hidden="true">🦴</span>
+              <h3 class="card__title">Skeleton</h3>
+              <p class="card__desc">A gradient overlay sweeps across — never <code>background-position</code>.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SECTION F · PATTERN 12 — MARQUEE BAND ═══════════
+         Track content is duplicated exactly twice for a seamless −50% loop. -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>transform</span><span>opacity</span><span>stagger</span><span>parallax</span>
+          <span>shimmer</span><span>spring</span><span>mask</span><span>keyframes</span>
+          <span>easing</span><span>reveal</span><span>counter</span><span>ripple</span>
+          <span>glow</span><span>caret</span><span>marquee</span><span>accordion</span>
+          <span>sheet</span><span>toast</span>
+        </div>
+        <div class="marquee__group">
+          <span>transform</span><span>opacity</span><span>stagger</span><span>parallax</span>
+          <span>shimmer</span><span>spring</span><span>mask</span><span>keyframes</span>
+          <span>easing</span><span>reveal</span><span>counter</span><span>ripple</span>
+          <span>glow</span><span>caret</span><span>marquee</span><span>accordion</span>
+          <span>sheet</span><span>toast</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SECTION G — BUTTON PLAYGROUND ═══════════
+         PATTERN 06 (shine), PATTERN 07 (ripple), PATTERN 11 (lift),
+         press feedback on every button. No logic, pure motion. -->
+    <section class="playground" id="buttons" aria-label="Button playground">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2>Button playground</h2>
+          <p>Four buttons, four effects. Nothing to configure — just press things.</p>
+        </header>
+
+        <div class="play-grid">
+          <div class="play-cell reveal" style="--i:0">
+            <button class="btn btn--primary btn--shine" type="button">Shine sweep</button>
+            <span class="chip">::after band · 4.5&nbsp;s loop</span>
+          </div>
+          <div class="play-cell reveal" style="--i:1">
+            <button class="btn btn--primary" type="button" data-ripple>Ripple touch</button>
+            <span class="chip">pointerdown → scale ring</span>
+          </div>
+          <div class="play-cell reveal" style="--i:2">
+            <button class="btn btn--lift" type="button">Hover lift</button>
+            <span class="chip">hover: translateY(−4px)</span>
+          </div>
+          <div class="play-cell reveal" style="--i:3">
+            <button class="btn btn--ghost" type="button">Ghost press</button>
+            <span class="chip">:active scale(0.95)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SECTION H — INTERACTIONS ═══════════ -->
+    <section class="interactions" id="fun" aria-label="Interaction demos">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2>Interaction station</h2>
+          <p>Accordion, bottom sheet, toast and shimmer — every “height” change is a grid trick.</p>
+        </header>
+
+        <div class="interactions__grid">
+
+          <!-- PATTERN 13 — spring accordion: grid-template-rows 0fr → 1fr,
+               one item open at a time (js/main.js), chevron rotates 180°. -->
+          <div class="acc reveal" style="--i:0">
+            <div class="acc__item is-open">
+              <h3>
+                <button class="acc__head" type="button" aria-expanded="true" aria-controls="acc-p1" id="acc-h1">
+                  <span>Why only transform and opacity?</span>
+                  <svg class="acc__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+              </h3>
+              <div class="acc__panel" id="acc-p1" role="region" aria-labelledby="acc-h1">
+                <div class="acc__panel-inner"><p>They never trigger layout. The main thread stays calm, compositor does the work, and the page holds its 60&nbsp;FPS budget even on a mid-range phone.</p></div>
+              </div>
+            </div>
+
+            <div class="acc__item">
+              <h3>
+                <button class="acc__head" type="button" aria-expanded="false" aria-controls="acc-p2" id="acc-h2">
+                  <span>How does the accordion grow?</span>
+                  <svg class="acc__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+              </h3>
+              <div class="acc__panel" id="acc-p2" role="region" aria-labelledby="acc-h2">
+                <div class="acc__panel-inner"><p>The panel is a grid whose row animates from <code>0fr</code> to <code>1fr</code>. Height changes without ever animating <code>height</code> — the banned way.</p></div>
+              </div>
+            </div>
+
+            <div class="acc__item">
+              <h3>
+                <button class="acc__head" type="button" aria-expanded="false" aria-controls="acc-p3" id="acc-h3">
+                  <span>What about reduced motion?</span>
+                  <svg class="acc__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+              </h3>
+              <div class="acc__panel" id="acc-p3" role="region" aria-labelledby="acc-h3">
+                <div class="acc__panel-inner"><p>One media query at the end of the stylesheet flattens every loop, reveal and press into a 1&nbsp;ms instant state. Nothing stays hidden, mid-flight or spinning.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="side">
+            <!-- PATTERN 14 (open) + PATTERN 15 (toast) triggers -->
+            <div class="panel reveal" style="--i:1">
+              <h3 class="panel__title">Sheet &amp; toast</h3>
+              <p class="panel__text">A bottom panel slides up on <code>translateY</code> behind a fading backdrop; the toast pops in and dismisses itself after 2.4&nbsp;s.</p>
+              <div class="panel__actions">
+                <button class="btn btn--primary" type="button" data-sheet-open>Open sheet</button>
+                <button class="btn btn--ghost" type="button" data-toast>Show toast</button>
+              </div>
+            </div>
+
+            <!-- PATTERN 16 — skeleton shimmer: gradient ::after sweeps
+                 across overflow:hidden — never animated background-position. -->
+            <div class="panel reveal" style="--i:2">
+              <h3 class="panel__title">Skeleton shimmer</h3>
+              <div class="skeleton" aria-hidden="true">
+                <div class="skeleton__avatar"></div>
+                <div class="skeleton__lines">
+                  <span class="skeleton__line skeleton__line--a"></span>
+                  <span class="skeleton__line skeleton__line--b"></span>
+                  <span class="skeleton__line skeleton__line--c"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SECTION I — FOOTER ═══════════ -->
+    <footer class="footer">
+      <div class="container">
+        <p class="reveal">Motion Lab — crafted with transforms, not properties.</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ═══════════ SECTION H · PATTERN 14 — BOTTOM SHEET ═══════════ -->
+  <div class="sheet-backdrop" id="sheet-backdrop" data-sheet-close aria-hidden="true"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+    <span class="sheet__grab" aria-hidden="true"></span>
+    <div class="sheet__body">
+      <div class="sheet__head">
+        <h3 id="sheet-title">Bottom sheet</h3>
+        <button class="sheet__close" type="button" data-sheet-close aria-label="Close sheet">✕</button>
+      </div>
+      <p>Slides up on <code>translateY(100%&nbsp;→&nbsp;0)</code> while the backdrop fades in. Tap the backdrop or ✕ to dismiss — a class toggle, nothing more.</p>
+      <button class="btn btn--primary" type="button" data-sheet-close>Got it</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ SECTION H · PATTERN 15 — TOAST ═══════════ -->
+  <div class="toast" id="toast" role="status" aria-live="polite">✨ Toast! I dismiss myself after 2.4&nbsp;s</div>
+
+  <!-- ═══════════ SECTION J · PATTERN 17 — FIXED BOTTOM NAV ═══════════
+       Indicator: width snaps instantly, position moves via translateX (js). -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Section navigation">
+    <span class="nav__indicator" id="nav-indicator" aria-hidden="true"></span>
+    <a class="nav-item is-active" href="#home" data-nav-item><span class="nav-item__icon" aria-hidden="true">🏠</span><span class="nav-item__label">Home</span></a>
+    <a class="nav-item" href="#cards" data-nav-item><span class="nav-item__icon" aria-hidden="true">🎴</span><span class="nav-item__label">Cards</span></a>
+    <a class="nav-item" href="#buttons" data-nav-item><span class="nav-item__icon" aria-hidden="true">🔘</span><span class="nav-item__label">Buttons</span></a>
+    <a class="nav-item" href="#fun" data-nav-item><span class="nav-item__icon" aria-hidden="true">🎛️</span><span class="nav-item__label">Fun</span></a>
+  </nav>
+
+  <script src="js/main.js" defer></script>
+  <!-- Safety net: if the script above ever fails to load, still clear the
+       preloader, reveal the hero, and un-hide every .reveal so nothing
+       stays hidden. main.js marks <html class="ml-ready"> only when it
+       has fully booted, so a healthy page skips this force-reveal. -->
+  <script>
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var p = document.getElementById('preloader');
+        if (p && p.parentNode) p.parentNode.removeChild(p);
+        if (!document.body) return;
+        document.body.classList.add('is-ready');
+        if (!document.documentElement.classList.contains('ml-ready')) {
+          var els = document.querySelectorAll('.reveal');
+          for (var i = 0; i < els.length; i++) els[i].classList.add('is-visible');
+        }
+      }, 2600);
+    });
+  </script>
+</body>
+</html>
